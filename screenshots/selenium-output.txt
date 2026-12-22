@@ -1,0 +1,8 @@
+PASS: Test 1 - Homepage loads
+PASS: Test 2 - Frontend connected to backend API, papers loaded
+PASS: Test 3 - Search filter works
+PASS: Test 4 - Login form works
+PASS: Test 5 - Navigation + Add Paper form works
+Screenshot saved: selenium-result.png
+
+Selenium Tests: 5 passed, 0 failed

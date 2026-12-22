@@ -1,0 +1,53 @@
+# Database tier: PostgreSQL Deployment + Service + PersistentVolumeClaim
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: db-pvc
+  namespace: elite-exam-prep
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: database
+  namespace: elite-exam-prep
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: database}
+  template:
+    metadata:
+      labels: {app: database}
+    spec:
+      containers:
+        - name: database
+          image: theabubakaar/elite-database:latest
+          ports: [{containerPort: 5432}]
+          env:
+            - {name: POSTGRES_DB, value: elite_exam_prep}
+            - {name: POSTGRES_USER, value: elite_user}
+            - {name: POSTGRES_PASSWORD, value: elite_pass}
+          volumeMounts:
+            - {name: db-storage, mountPath: /var/lib/postgresql/data}
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "elite_user", "-d", "elite_exam_prep"]
+            initialDelaySeconds: 5
+            periodSeconds: 5
+      volumes:
+        - name: db-storage
+          persistentVolumeClaim: {claimName: db-pvc}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: database
+  namespace: elite-exam-prep
+spec:
+  selector: {app: database}
+  ports:
+    - {port: 5432, targetPort: 5432}

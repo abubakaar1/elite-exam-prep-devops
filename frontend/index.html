@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Exam Prep - Past Papers</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="logo">🎓 Elite Exam Prep</div>
+  <nav>
+    <a href="#home" id="nav-home">Home</a>
+    <a href="#papers" id="nav-papers">Past Papers</a>
+    <a href="#add" id="nav-add">Add Paper</a>
+    <a href="#login" id="nav-login">Login</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <h1 id="main-heading">Elite Exam Prep</h1>
+  <p>AI-enhanced exam preparation for IB, IGCSE and A-Level students. Browse past papers, mark schemes and subjects - served by a containerized 3-tier DevOps application.</p>
+  <div class="stats">
+    <div class="stat"><span id="stat-subjects">-</span><label>Subjects</label></div>
+    <div class="stat"><span id="stat-papers">-</span><label>Past Papers</label></div>
+    <div class="stat"><span id="stat-levels">-</span><label>Levels</label></div>
+    <div class="stat"><span id="stat-db">-</span><label>Database</label></div>
+  </div>
+  <p id="api-status" class="status">Checking backend API...</p>
+</section>
+
+<section id="papers" class="card">
+  <h2>Past Papers</h2>
+  <div class="filters">
+    <input type="text" id="search-input" placeholder="Search subject e.g. Physics">
+    <select id="level-filter">
+      <option value="">All Levels</option>
+      <option>IB</option><option>IGCSE</option><option>A Level</option>
+    </select>
+    <button id="search-btn">Search</button>
+  </div>
+  <table>
+    <thead><tr><th>Subject</th><th>Level</th><th>Year</th><th>Session</th><th>Type</th><th>Variant</th></tr></thead>
+    <tbody id="papers-body"><tr><td colspan="6">Loading papers from backend...</td></tr></tbody>
+  </table>
+</section>
+
+<section id="add" class="card">
+  <h2>Add a Past Paper</h2>
+  <form id="add-form">
+    <input id="add-subject" placeholder="Subject" required>
+    <select id="add-level"><option>A Level</option><option>IGCSE</option><option>IB</option></select>
+    <input id="add-year" type="number" placeholder="Year" value="2025" required>
+    <select id="add-type"><option>Question Paper</option><option>Mark Scheme</option></select>
+    <button type="submit" id="add-btn">Add Paper</button>
+  </form>
+  <p id="add-msg"></p>
+</section>
+
+<section id="login" class="card">
+  <h2>Student Login</h2>
+  <form id="login-form">
+    <input id="login-email" type="email" placeholder="Email" value="student@elite.edu" required>
+    <input id="login-password" type="password" placeholder="Password" value="exam123" required>
+    <button type="submit" id="login-btn">Login</button>
+  </form>
+  <p id="login-msg"></p>
+</section>
+
+<footer>Elite Exam Prep | DevOps for Cloud Computing (CSC418) | Frontend (Nginx) to Backend (Node.js) to PostgreSQL</footer>
+<script src="app.js"></script>
+</body>
+</html>
